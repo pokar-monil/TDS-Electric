@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experience | TDS Electric</title>
+    <meta
+      name="description"
+      content="Explore room-wise electrical setups with interactive hotspots for product discovery."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="experience.css" />
+    <script src="experience.js" defer></script>
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <nav class="nav container">
+        <div class="brand">TDS Electric</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="experience.html" class="active">Experience</a>
+          <a href="index.html#catalogue">Catalogue</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <a class="btn btn-sm" href="index.html#catalogue">Shop Products</a>
+      </nav>
+    </header>
+
+    <main class="container page">
+      <section class="intro">
+        <p class="kicker">Interactive Product Discovery</p>
+        <h1>Experience Spaces</h1>
+        <p>
+          Switch between real room scenes and hover the markers to identify recommended products.
+        </p>
+      </section>
+
+      <section class="experience-card">
+        <div class="tabs" role="tablist" aria-label="Room tabs">
+          <button class="tab active" role="tab" aria-selected="true" data-room="living">Living Room</button>
+          <button class="tab" role="tab" aria-selected="false" data-room="bathroom">Bathroom</button>
+          <button class="tab" role="tab" aria-selected="false" data-room="kitchen">Kitchen</button>
+          <button class="tab" role="tab" aria-selected="false" data-room="outdoor">Outdoor</button>
+          <button class="tab" role="tab" aria-selected="false" data-room="office">Office</button>
+        </div>
+
+        <div class="scene-wrap" id="scene-wrap">
+          <img id="room-image" class="room-image" alt="Room experience" />
+          <div id="hotspot-layer" class="hotspot-layer"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
