@@ -2,10 +2,10 @@ const INVENTORY_FILE = "inventory.xlsx";
 const WHATSAPP_NUMBER = "919113044636";
 
 const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1719396129779-076279606416?auto=format&fit=crop&w=1800&q=80",
-  "https://images.unsplash.com/photo-1738520420715-23a83fd078f7?auto=format&fit=crop&w=1800&q=80",
-  "https://images.unsplash.com/photo-1770816307528-67e404552dcf?auto=format&fit=crop&w=1800&q=80",
-  "https://images.unsplash.com/photo-1596480330945-12a5380b9c59?auto=format&fit=crop&w=1800&q=80",
+  "assets/hero/hero 1.jpeg",
+  "assets/hero/hero 2.jpeg",
+  "assets/hero/hero 3.jpeg",
+  "assets/hero/hero 4.jpeg",
 ];
 
 let inventory = [];
@@ -23,21 +23,28 @@ const els = {
 };
 
 function setWhatsappLink() {
+  if (!els.whatsappLink) return;
   const productLine = selectedProduct ? `Product: ${selectedProduct}` : "Product: Not selected";
   const message = encodeURIComponent(
-    `Hi TDS Electric, I want to enquire about your products. ${productLine}. Please share price and availability.`
+    `Hi TDS Electricals, I want to enquire about your products. ${productLine}. Please share price and availability.`
   );
   els.whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 }
 
 function initSlideshow() {
   const heroVideo = document.querySelector(".hero-bg-video");
-  if (heroVideo) return;
-  let i = 0;
+  if (heroVideo || !els.slideshow) return;
+  let imageIndex = 0;
+
   const paint = () => {
-    els.slideshow.style.backgroundImage = `url(${HERO_IMAGES[i]})`;
-    i = (i + 1) % HERO_IMAGES.length;
+    const imageUrl = encodeURI(HERO_IMAGES[imageIndex]);
+    els.slideshow.style.backgroundImage = `url("${imageUrl}")`;
+    els.slideshow.classList.remove("is-sliding");
+    void els.slideshow.offsetWidth;
+    els.slideshow.classList.add("is-sliding");
+    imageIndex = (imageIndex + 1) % HERO_IMAGES.length;
   };
+
   paint();
   setInterval(paint, 4000);
 }
@@ -184,7 +191,9 @@ function wireEvents() {
     const btn = e.target.closest("button[data-product]");
     if (!btn) return;
     selectedProduct = btn.dataset.product;
-    els.selectedProduct.textContent = selectedProduct;
+    if (els.selectedProduct) {
+      els.selectedProduct.textContent = selectedProduct;
+    }
     setWhatsappLink();
     window.location.hash = "lead";
   });
@@ -270,4 +279,3 @@ function openWhatsApp(category) {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, '_blank');
 }
-
